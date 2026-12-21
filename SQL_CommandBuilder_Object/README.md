@@ -1,32 +1,38 @@
 # SQL CommandBuilder Object
 
-This folder contains the research and practical documentation for the **SQL CommandBuilder Object** assignment in C# Programming I.
+This folder contains the research document and a practical C# example for the **SQL CommandBuilder Object** topic in C# Programming — ADO.NET.
 
 ## Folder contents
 
-| Item | Description |
+| File or folder | Description |
 |---|---|
-| `SQL_CommandBuilder_Object_Research.docx` | A detailed research document explaining the SQL CommandBuilder Object, its purpose, how it works with ADO.NET, its methods and properties, requirements, advantages, limitations, and references. |
-| `Screenshots/` | A folder reserved for practical screenshots. Its README explains which screenshots should be captured and what each one must demonstrate. |
-| `README.md` | This overview of the assignment folder and its contents. |
+| `SQL_CommandBuilder_Object_Research.docx` | Research document covering the definition, purpose, ADO.NET components, workflow, methods, properties, requirements, limitations, comparison, conclusion, and references. |
+| `Example/` | Practical example containing the SQL database setup script and C# console application. |
+| `Example/Screenshots/` | Screenshot guide for the practical example. Actual screenshots will be added after the program is run. |
 
-## Assignment overview
+## What the practical example demonstrates
 
-The topic focuses on the SQL Server `SqlCommandBuilder` class in ADO.NET. It explains how the command builder works with `SqlDataAdapter` and database schema information to generate the common SQL commands:
+The example uses a SQL Server database named `CommandBuilderDB` and a `Students` table. The C# application uses:
 
-- **INSERT** — adds a new record.
-- **UPDATE** — modifies an existing record.
-- **DELETE** — removes a record.
+- `SqlConnection` to connect to SQL Server.
+- `SqlDataAdapter` to retrieve and update records.
+- `SqlCommandBuilder` to generate INSERT, UPDATE, and DELETE commands.
+- `DataTable` to hold and modify records in memory.
 
-The research document also explains the roles of `SqlConnection`, `SqlDataAdapter`, and `DataTable`, the command builder's important methods and properties, and situations where manually written SQL commands may be more appropriate.
-
-## Practical example
-
-The practical concept used for this assignment is a **Student Management System**. A SQL Server database named `CommandBuilderDB` contains a `Students` table with a primary key and student details. A C# application uses ADO.NET components to retrieve records, make changes in a DataTable, and apply those changes through `SqlDataAdapter.Update()`.
+The program displays the generated SQL commands and demonstrates inserting, updating, and deleting student records.
 
 ## Screenshots
 
-The screenshots are not included yet. They will be added after the practical example is run and the actual results are captured. See [Screenshots/README.md](Screenshots/README.md) for the four recommended screenshots and instructions for capturing them.
+The screenshot folder contains instructions and suggested filenames. The screenshots themselves are intentionally not supplied: they must be captured from the actual database and program running on your computer.
+
+See [Example/Screenshots/README.md](Example/Screenshots/README.md) for the screenshot requirements.
+
+## How to use this folder
+
+1. Read the research document.
+2. Open the `Example` folder and follow its README.
+3. Run the SQL setup script and C# program.
+4. Capture the required screenshots and save them in `Example/Screenshots/`.
 
 ## References
 
