@@ -1,0 +1,33 @@
+# SqlCommandBuilder Object Assignment (ADO.NET)
+
+## Overview
+This project (`SqlCommandBuilderDemo`) demonstrates how **ADO.NET** (`System.Data.SqlClient`) works in C# Windows Forms with **SQL Server** (`MII\SQLEXPRESS`), focusing on the **`SqlCommandBuilder`** object alongside CRUD operations on the `ContactDB.contact` table[cite: 1, 10, 11, 12].
+
+## What is `SqlCommandBuilder`?
+`SqlCommandBuilder` is an ADO.NET class used in disconnected data scenarios to automatically generate `INSERT`, `UPDATE`, and `DELETE` commands for a `SqlDataAdapter` based on its initial `SELECT` statement[cite: 1]. Its main goal is to reduce manual SQL command code for standard table modifications[cite: 1].
+
+## How `SqlCommandBuilder` Works
+1. A `SqlDataAdapter` retrieves records from `contact` (`SELECT ID, NAME, MOBILE FROM contact`)[cite: 1, 11].
+2. `new SqlCommandBuilder(builderAdapter)` inspects the `SELECT` command and table schema[cite: 1, 11].
+3. Data is loaded into a `DataTable` (`contactTable`) with `PrimaryKey` set on `ID` and bound to the `DataGridView`[cite: 1, 11].
+4. When changes are added, edited, or removed and `Update(...)` is called on the adapter, `SqlCommandBuilder` supplies the corresponding SQL statements automatically[cite: 1, 11].
+
+## Requirements & Limitations
+- **Single table only:** Intended for datasets/tables mapped to one database table[cite: 1].
+- **Primary key required:** The retrieved table must have a primary key (or unique identifier columns) to uniquely target rows[cite: 1].
+- **Connection configuration:** The connection string must point to an active SQL Server instance (such as `MII\SQLEXPRESS`) and matching database.
+
+## Database Setup (SSMS)
+```sql
+CREATE DATABASE ContactDB;
+GO
+
+USE ContactDB;
+GO
+
+CREATE TABLE contact (
+    [ID] INT PRIMARY KEY,
+    [NAME] VARCHAR(100),
+    [MOBILE] VARCHAR(100)
+);
+GO
